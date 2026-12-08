@@ -7,7 +7,7 @@ export const LINKS = {
   whitepaperV1: "https://redrct.overlay.market/whitepaper",
   discord: "https://redrct.overlay.market/discord",
   twitter: "https://twitter.com/OverlayProtocol",
-  launchApp: "https://app.overlay.market",
+  v1Withdraw: "/v1-withdraw/index.html",
   telegram: "https://t.me/overlay_protocol",
   listing: "/listing",
   listingApplication: "https://forms.gle/aWcpf49GaoVPMomg7",
@@ -154,10 +154,9 @@ export function MarketingNav({
       <div className="flex items-center gap-6">
         <a
           className="inline-flex shrink-0 items-center justify-center bg-primary text-on-primary font-label-caps text-label-caps font-medium px-4 sm:px-5 py-2.5 rounded uppercase tracking-[0.11em] hover:bg-primary-container transition-colors duration-200 no-underline hover:no-underline"
-          href={LINKS.launchApp}
-          {...externalLinkProps}
+          href={LINKS.v1Withdraw}
         >
-          Launch App
+          Withdraw V1 Collateral
         </a>
       </div>
     </nav>

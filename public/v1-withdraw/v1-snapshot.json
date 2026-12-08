@@ -1,0 +1,197 @@
+{
+ "note": "V1 open positions snapshot (Goldsky), taken before the V1 subgraph is deleted. Amounts are approximate; the page checks each position on chain.",
+ "positions": [
+  {
+   "market": "0xa53e085834cced09d4f9413dc8367fb533a215e6",
+   "id": 146,
+   "owner": "0xd64f3792e60da38755b3a3b5e6f76caf1306977c",
+   "router": "0xeb497c228f130bd91e7f13f81c312243961d894a",
+   "isLong": true,
+   "collateral": 1815.2579207586946
+  },
+  {
+   "market": "0x9e25fbfa246a7adf36805700cc12b93e9310be2e",
+   "id": 0,
+   "owner": "0x85f66dbe1ed470a091d338cfc7429aa871720283",
+   "router": "0xeb497c228f130bd91e7f13f81c312243961d894a",
+   "isLong": true,
+   "collateral": 4.07360987841761
+  },
+  {
+   "market": "0x9e25fbfa246a7adf36805700cc12b93e9310be2e",
+   "id": 1,
+   "owner": "0x85f66dbe1ed470a091d338cfc7429aa871720283",
+   "router": "0xeb497c228f130bd91e7f13f81c312243961d894a",
+   "isLong": false,
+   "collateral": 4.07360987841761
+  },
+  {
+   "market": "0x9e25fbfa246a7adf36805700cc12b93e9310be2e",
+   "id": 2,
+   "owner": "0x9b98544cd6fef74d61dd12bfbaf6c55c55675cb1",
+   "router": "0xeb497c228f130bd91e7f13f81c312243961d894a",
+   "isLong": true,
+   "collateral": 25.259170453044728
+  },
+  {
+   "market": "0xb7684a79951ab4f9c4aa7d620cb9fbead71f5ce8",
+   "id": 0,
+   "owner": "0x85f66dbe1ed470a091d338cfc7429aa871720283",
+   "router": "0xeb497c228f130bd91e7f13f81c312243961d894a",
+   "isLong": true,
+   "collateral": 4.124847005010407
+  },
+  {
+   "market": "0xb7684a79951ab4f9c4aa7d620cb9fbead71f5ce8",
+   "id": 1,
+   "owner": "0x85f66dbe1ed470a091d338cfc7429aa871720283",
+   "router": "0xeb497c228f130bd91e7f13f81c312243961d894a",
+   "isLong": false,
+   "collateral": 4.124847005010407
+  },
+  {
+   "market": "0x0f0e82b2987de7cd6bd17db0c279e7596fce72d8",
+   "id": 0,
+   "owner": "0x85f66dbe1ed470a091d338cfc7429aa871720283",
+   "router": "0xeb497c228f130bd91e7f13f81c312243961d894a",
+   "isLong": true,
+   "collateral": 4.291888923482588
+  },
+  {
+   "market": "0x0f0e82b2987de7cd6bd17db0c279e7596fce72d8",
+   "id": 1,
+   "owner": "0x85f66dbe1ed470a091d338cfc7429aa871720283",
+   "router": "0xeb497c228f130bd91e7f13f81c312243961d894a",
+   "isLong": false,
+   "collateral": 4.291888923482588
+  },
+  {
+   "market": "0xa56d63442b2639a118c1f6fa625e8d9423aa0eeb",
+   "id": 0,
+   "owner": "0x85f66dbe1ed470a091d338cfc7429aa871720283",
+   "router": "0xeb497c228f130bd91e7f13f81c312243961d894a",
+   "isLong": true,
+   "collateral": 13.276167138497412
+  },
+  {
+   "market": "0xa56d63442b2639a118c1f6fa625e8d9423aa0eeb",
+   "id": 1,
+   "owner": "0x85f66dbe1ed470a091d338cfc7429aa871720283",
+   "router": "0xeb497c228f130bd91e7f13f81c312243961d894a",
+   "isLong": false,
+   "collateral": 13.276167138497412
+  },
+  {
+   "market": "0x83a2cae9c20c82ffd47a7dab42b39d97dea2213f",
+   "id": 0,
+   "owner": "0x85f66dbe1ed470a091d338cfc7429aa871720283",
+   "router": "0xeb497c228f130bd91e7f13f81c312243961d894a",
+   "isLong": true,
+   "collateral": 4.025423607060813
+  },
+  {
+   "market": "0x83a2cae9c20c82ffd47a7dab42b39d97dea2213f",
+   "id": 1,
+   "owner": "0x85f66dbe1ed470a091d338cfc7429aa871720283",
+   "router": "0xeb497c228f130bd91e7f13f81c312243961d894a",
+   "isLong": false,
+   "collateral": 4.025423607060813
+  },
+  {
+   "market": "0x5465671ff8a4e1260c36b9390b308733becd11ce",
+   "id": 0,
+   "owner": "0x85f66dbe1ed470a091d338cfc7429aa871720283",
+   "router": "0xeb497c228f130bd91e7f13f81c312243961d894a",
+   "isLong": true,
+   "collateral": 3.985371965493183
+  },
+  {
+   "market": "0xf41316eb0c76ae742e58fd09d226419ade1a76b3",
+   "id": 0,
+   "owner": "0x85f66dbe1ed470a091d338cfc7429aa871720283",
+   "router": "0xeb497c228f130bd91e7f13f81c312243961d894a",
+   "isLong": true,
+   "collateral": 4.3952558996392375
+  },
+  {
+   "market": "0xe2cd4672d085d2ab163e248ac9293a16accb7b67",
+   "id": 1,
+   "owner": "0x85f66dbe1ed470a091d338cfc7429aa871720283",
+   "router": "0xeb497c228f130bd91e7f13f81c312243961d894a",
+   "isLong": false,
+   "collateral": 0.1
+  },
+  {
+   "market": "0xe2cd4672d085d2ab163e248ac9293a16accb7b67",
+   "id": 156,
+   "owner": "0x530f09ea449f3f84b74f42d5ea82aecdb82f9613",
+   "router": "0xeb497c228f130bd91e7f13f81c312243961d894a",
+   "isLong": true,
+   "collateral": 26.602829142352228
+  },
+  {
+   "market": "0xe2cd4672d085d2ab163e248ac9293a16accb7b67",
+   "id": 13,
+   "owner": "0x00d3e995214fcebd08167e94cc318102c1b46505",
+   "router": "0xeb497c228f130bd91e7f13f81c312243961d894a",
+   "isLong": false,
+   "collateral": 10.0
+  },
+  {
+   "market": "0x2596d270c74c56a6ec5d56c944bdd5f647093ae1",
+   "id": 0,
+   "owner": "0x85f66dbe1ed470a091d338cfc7429aa871720283",
+   "router": "0xeb497c228f130bd91e7f13f81c312243961d894a",
+   "isLong": true,
+   "collateral": 3.9801946068139116
+  },
+  {
+   "market": "0xd214f7d05406fc28557625aa0c0da71458e0cc6c",
+   "id": 1,
+   "owner": "0x85f66dbe1ed470a091d338cfc7429aa871720283",
+   "router": "0xeb497c228f130bd91e7f13f81c312243961d894a",
+   "isLong": false,
+   "collateral": 0.1
+  },
+  {
+   "market": "0xd214f7d05406fc28557625aa0c0da71458e0cc6c",
+   "id": 369,
+   "owner": "0xe09773bcde620f53b4ee0e392915a8827269e0a7",
+   "router": "0xeb497c228f130bd91e7f13f81c312243961d894a",
+   "isLong": true,
+   "collateral": 37.0
+  },
+  {
+   "market": "0xf70770051f8c02f8a96d2d01f1c521555bb15203",
+   "id": 1,
+   "owner": "0x85f66dbe1ed470a091d338cfc7429aa871720283",
+   "router": "0xeb497c228f130bd91e7f13f81c312243961d894a",
+   "isLong": false,
+   "collateral": 0.1
+  },
+  {
+   "market": "0xf70770051f8c02f8a96d2d01f1c521555bb15203",
+   "id": 382,
+   "owner": "0xe09773bcde620f53b4ee0e392915a8827269e0a7",
+   "router": "0xeb497c228f130bd91e7f13f81c312243961d894a",
+   "isLong": false,
+   "collateral": 55.0
+  },
+  {
+   "market": "0xf70770051f8c02f8a96d2d01f1c521555bb15203",
+   "id": 395,
+   "owner": "0xe09773bcde620f53b4ee0e392915a8827269e0a7",
+   "router": "0xeb497c228f130bd91e7f13f81c312243961d894a",
+   "isLong": true,
+   "collateral": 77.0
+  },
+  {
+   "market": "0xf70770051f8c02f8a96d2d01f1c521555bb15203",
+   "id": 396,
+   "owner": "0xe09773bcde620f53b4ee0e392915a8827269e0a7",
+   "router": "0xeb497c228f130bd91e7f13f81c312243961d894a",
+   "isLong": true,
+   "collateral": 266.0
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overlay V1: withdraw your collateral</title>
+<!--CSP--><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-yLLPSWCkVOisxmRqTYsRRe/mq4TaRGIAP4FTbI8JvI8='; connect-src 'self' https://bsc-dataseed.binance.org; img-src 'self' data: https://raw.githubusercontent.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'none'"><!--/CSP-->
+<!--IMPORTMAP--><script type="importmap">{"imports":{"ethers":"./vendor/ethers.min.js"},"integrity":{"./vendor/ethers.min.js":"sha384-I7G7tMrD2jEFvPqQnyjMfB/XJXJngKpkfiBTp7oJ8glEgphB2oKVCQbAsOYUlD0X"}}</script><!--/IMPORTMAP-->
+<link rel="modulepreload" href="./vendor/ethers.min.js">
+<style>
+  :root { color-scheme: dark; --bg:#0b0d12; --card:#151922; --line:#262c3a; --fg:#e8ebf2; --mut:#98a2b8; --acc:#4fd1a5; --bad:#ff6b6b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 20px 14px 60px; }
+  h1 { font-size: 22px; margin: 8px 0 6px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-top: 14px; }
+  .muted { color: var(--mut); } .small { font-size: 12px; margin-top: 4px; }
+  button { font: inherit; border: 0; border-radius: 10px; padding: 10px 16px; background: var(--acc); color: #04110c; font-weight: 600; cursor: pointer; }
+  button[disabled] { opacity: .5; cursor: default; }
+  .tablewrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  a { color: var(--acc); }
+  #result { white-space: pre-wrap; margin-top: 12px; }
+  #result.ok { color: var(--acc); } #result.err { color: var(--bad); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Overlay V1: withdraw your collateral</h1>
+  <p class="muted">The V1 markets on BNB Chain are shut down. If you had a position, you can take back what is left of your collateral here: no profit, no loss. This page only reads until you press Withdraw and sign in your wallet. It has no admin functions and never asks for an approval. You pay a little BNB for gas.</p>
+  <div class="card">
+    <div id="who"><button id="connect">Connect wallet</button></div>
+    <div id="list" class="muted" style="margin-top:12px"></div>
+    <div id="result" role="status"></div>
+  </div>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

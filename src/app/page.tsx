@@ -28,10 +28,9 @@ export default function Home() {
               <div className="flex flex-wrap gap-4 pt-2 md:pt-4">
                 <a
                   className="inline-flex items-center justify-center bg-secondary text-background font-label-caps text-label-caps font-medium px-6 py-3.5 rounded uppercase tracking-[0.11em] hover:bg-on-background transition-colors duration-200"
-                  href={LINKS.launchApp}
-                  {...externalLinkProps}
+                  href={LINKS.v1Withdraw}
                 >
-                  Launch App
+                  Withdraw V1 Collateral
                 </a>
                 <a
                   className="inline-flex items-center justify-center bg-transparent border border-primary/40 text-primary font-label-caps text-label-caps font-medium px-6 py-3.5 rounded uppercase tracking-[0.11em] hover:bg-primary/10 transition-all duration-200 shadow-[0_0_15px_rgba(0,240,255,0.1)] hover:shadow-[0_0_20px_rgba(0,240,255,0.2)]"
