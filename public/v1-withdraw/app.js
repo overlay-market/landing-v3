@@ -11,7 +11,11 @@ const short = (a) => a.slice(0, 6) + "…" + a.slice(-4);
 const key = (id) => ethers.solidityPackedKeccak256(["address", "uint256"], [V1.shiva, id]);
 const TOKENS = { ovl: V1.ovl, usdt: "0x55d398326f99059fF775485246999027B3197955" };
 const rpc = readRpc(location.search, location.hostname, V1.rpc);
-const ro = new ethers.JsonRpcProvider(rpc, ethers.Network.from(V1.chainId), { staticNetwork: true, cacheTimeout: -1 });
+// Public BNB nodes rate-limit bursts and refuse big JSON-RPC batches ("eth_call in batch triggered rate limit"), so reads go one call per request,
+// at most 3 positions in flight, and a failed read is retried on the next node in this list (all official BNB Chain public nodes, all in the CSP).
+const RPCS = rpc !== V1.rpc ? [rpc] : [V1.rpc, "https://bsc-dataseed1.bnbchain.org", "https://bsc-dataseed2.bnbchain.org", "https://bsc-dataseed3.bnbchain.org", "https://bsc-dataseed4.bnbchain.org"];
+const providers = RPCS.map((u) => new ethers.JsonRpcProvider(u, ethers.Network.from(V1.chainId), { staticNetwork: true, cacheTimeout: -1, batchMaxCount: 1 }));
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let wallet = null, account = null, snap = null;
 const pending = new Set(); // rows (market:id) whose withdrawal was sent or is being signed: no button on them until the chain answers
 
@@ -20,26 +24,37 @@ const say = (text, cls = "", link = "") => { // textContent only (no HTML); an o
   if (link) { r.appendChild(document.createTextNode("\n")); const a = document.createElement("a"); a.href = link; a.target = "_blank"; a.rel = "noopener"; a.textContent = link; r.appendChild(a); }
 };
 
-async function read(p) { // what the chain says about one snapshot position
-  try {
-    const m = new ethers.Contract(p.market, V1_ABI.market, ro), sh = new ethers.Contract(V1.shiva, V1_ABI.shiva, ro);
-    const [shutdown, pos, owner, loan] = await Promise.all([m.isShutdown(), m.positions(key(p.id)), sh.positionOwners(p.market, p.id), sh.loanIds(p.market, p.id)]);
-    return { shutdown, fraction: Number(pos.fractionRemaining), owner, loan: Number(loan) };
-  } catch (e) { return null; }
+async function read(p, i) { // what the chain says about one snapshot position; up to 6 tries across the nodes, null if all fail
+  for (let t = 0; t < 6; t++) {
+    const ro = providers[(i + t) % providers.length];
+    try {
+      const m = new ethers.Contract(p.market, V1_ABI.market, ro), sh = new ethers.Contract(V1.shiva, V1_ABI.shiva, ro);
+      const [shutdown, pos, owner, loan] = await Promise.all([m.isShutdown(), m.positions(key(p.id)), sh.positionOwners(p.market, p.id), sh.loanIds(p.market, p.id)]);
+      return { shutdown, fraction: Number(pos.fractionRemaining), owner, loan: Number(loan) };
+    } catch (e) { await sleep(400 * (t + 1)); }
+  }
+  return null;
+}
+async function readAll(list) { // at most 3 positions in flight
+  const out = new Array(list.length); let next = 0;
+  await Promise.all(Array.from({ length: Math.min(3, list.length) }, async () => { while (next < list.length) { const i = next++; out[i] = await read(list[i], i); } }));
+  return out;
 }
 
 async function show() {
   const list = $("list");
   if (!snap) { list.textContent = "The list of V1 positions is not available right now."; return; }
   list.textContent = "Reading the chain…";
-  const live = await Promise.all(snap.positions.map(read));
-  const rows = mine(snap, live, account).map(({ p, c }) => ({ p, c, st: v1Status(c, account) }));
+  const own = { ...snap, positions: snap.positions.filter((p) => p.owner.toLowerCase() === String(account).toLowerCase()) }; // only this wallet's rows are read
+  const live = await readAll(own.positions);
+  const rows = mine(own, live, account).map(({ p, c }) => ({ p, c, st: v1Status(c, account) }));
   if (!rows.length) { list.textContent = `No open V1 positions were recorded for ${short(account)}. If you think you had one, check that you connected the wallet that opened it.`; return; }
   const sm = v1Summary(rows);
   list.innerHTML = `<div><b>${sm.open}</b> open position${sm.open === 1 ? "" : "s"}; <b>${sm.ready}</b> ready to withdraw.</div>
     <div class="tablewrap"><table><thead><tr><th>Market</th><th>Side</th><th>Amount</th><th>Paid back as</th><th>Status</th><th></th></tr></thead><tbody>` +
     rows.map((r, i) => { const am = amountText(r.p, r.c), busy = pending.has(rowKey(r.p)); return `<tr><td><a href="https://bscscan.com/address/${esc(r.p.market)}" target="_blank" rel="noopener">${esc(short(r.p.market))}</a> #${esc(r.p.id)}</td><td>${r.p.isLong ? "Long" : "Short"}</td><td>${esc(am.head)}${am.note ? `<div class="muted small">${esc(am.note)}</div>` : ""}</td><td>${esc(v1Payout(r.c).text)}</td><td>${esc(busy ? "Waiting for the chain…" : r.st.text)}</td><td>${r.st.can && !busy ? `<button data-i="${i}">Withdraw</button>` : ""}</td></tr>`; }).join("") +
-    `</tbody></table></div>`;
+    `</tbody></table></div>` + (rows.some((r) => r.st.code === "unknown") ? `<div style="margin-top:10px"><button id="reread">Read again</button> <span class="muted small">Some positions could not be read (busy network).</span></div>` : "");
+  if ($("reread")) $("reread").onclick = () => show().catch(() => {});
   list.querySelectorAll("button[data-i]").forEach((b) => (b.onclick = () => withdraw(rows[Number(b.dataset.i)], b)));
 }
 
