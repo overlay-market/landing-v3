@@ -1,10 +1,10 @@
 // Overlay V1 withdraw page: one job. Connect a wallet on BNB Chain, list this wallet's open V1 positions (snapshot list + a live check on chain), one button per
 // position that calls Shiva.emergencyWithdraw(market, id, wallet), and a plain-word result once the transaction is mined. Nothing is sent before the user signs.
 import { ethers } from "ethers"; // ./vendor/ethers.min.js (6.13.4), pinned by the import map in index.html
-import { V1, LBSC, BSC_MAINNET, V1_ABI, status as v1Status, payout as v1Payout, summary as v1Summary } from "./v1.js";
-import { discover, choose, legacyProvider, ensureChain } from "./wallet.js";
-import { waitSettled } from "./feel.js";
-import { esc, resultText, readRpc, mine, friendlyError, amountText, rowKey } from "./logic.js";
+import { V1, LBSC, BSC_MAINNET, V1_ABI, status as v1Status, payout as v1Payout, summary as v1Summary } from "./v1.js?v=r3";
+import { discover, choose, legacyProvider, ensureChain } from "./wallet.js?v=r3";
+import { waitSettled } from "./feel.js?v=r3";
+import { esc, resultText, readRpc, mine, friendlyError, amountText, rowKey } from "./logic.js?v=r3";
 
 const $ = (id) => document.getElementById(id);
 const short = (a) => a.slice(0, 6) + "…" + a.slice(-4);
