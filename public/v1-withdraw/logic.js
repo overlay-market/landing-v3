@@ -25,7 +25,7 @@ export function resultText(receipt, wallet, tokens) {
   const parts = [];
   if (r.ovl > 0n) parts.push(`${fmt(r.ovl)} OVL`);
   if (r.usdt > 0n) parts.push(`${fmt(r.usdt)} USDT`);
-  return { ok: true, text: parts.length ? `Done. ${parts.join(" and ")} ${parts.length > 1 ? "were" : "was"} sent to your wallet.` : "The transaction was mined, but no OVL or USDT came to your wallet. Check the transaction on BscScan before you try again." };
+  return { ok: true, text: parts.length ? `Done. Your collateral is back: ${parts.join(" and ")} ${parts.length > 1 ? "were" : "was"} sent to your wallet.` : "The transaction was mined, but no OVL or USDT came to your wallet. Check the transaction on BscScan before you try again." };
 }
 
 /** reads can use a local node only when the page itself is served from this machine (a link cannot point the page at another node) */
@@ -61,7 +61,7 @@ export function friendlyError(e, sent) {
 export function amountText(p, c) {
   const ovl = Number(p.collateral);
   const fig = Number.isFinite(ovl) ? ovl.toFixed(4) : "?";
-  if (c && c.loan > 0) return { head: "paid in USDT", note: `Recorded collateral ${fig} OVL. This position was funded by a loan: the OVL repays the loan first and you receive its USDT, often much less than the OVL figure. The exact amount is shown once it is paid.` };
+  if (c && c.loan > 0) return { head: c.deposit > 0 ? `${c.deposit.toFixed(2)} USDT` : "your USDT deposit", note: "" };
   return { head: `${fig} OVL`, note: "" };
 }
 

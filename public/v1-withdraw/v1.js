@@ -16,7 +16,9 @@ export const BSC_MAINNET = {
   rpcUrls: ["https://bsc-dataseed.binance.org"],
   blockExplorerUrls: ["https://bscscan.com"],
 };
+export const LBSC = "0xb777ef1b4581677a0c764bFBc33c568d00e97DfC"; // the V1 loan contract (proxy): loans(id).collateral is the USDT the holder deposited
 export const V1_ABI = {
+  lbsc: ["function loans(uint256) view returns (address borrower, uint48 createdAt, bool settled, uint256 collateral, uint256 debt)"],
   shiva: ["function positionOwners(address market, uint256 positionId) view returns (address)", "function emergencyWithdraw(address market, uint256 positionId, address rewardsTo)", "function loanIds(address market, uint256 positionId) view returns (uint256)"],
   market: ["function isShutdown() view returns (bool)", "function positions(bytes32) view returns (uint96 notionalInitial,uint96 debtInitial,int24 midTick,int24 entryTick,bool isLong,bool liquidated,uint240 oiShares,uint16 fractionRemaining)"],
 };
@@ -59,7 +61,7 @@ export function v1PageNote(x) {
  *  holder the loan's USDT; the others are paid in OVL directly. (Fork run: 18 of the 24 snapshot positions are loan-backed.) */
 export function payout(c) {
   if (!c) return { kind: "unknown", text: "" };
-  return c.loan > 0 ? { kind: "usdt", text: "USDT (the OVL repays your loan)" } : { kind: "ovl", text: "OVL" };
+  return c.loan > 0 ? { kind: "usdt", text: "USDT" } : { kind: "ovl", text: "OVL" };
 }
 
 /** totals for the header: approximate OVL still held in open positions of this wallet, by status */

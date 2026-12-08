@@ -1,7 +1,7 @@
 // Overlay V1 withdraw page: one job. Connect a wallet on BNB Chain, list this wallet's open V1 positions (snapshot list + a live check on chain), one button per
 // position that calls Shiva.emergencyWithdraw(market, id, wallet), and a plain-word result once the transaction is mined. Nothing is sent before the user signs.
 import { ethers } from "ethers"; // ./vendor/ethers.min.js (6.13.4), pinned by the import map in index.html
-import { V1, BSC_MAINNET, V1_ABI, status as v1Status, payout as v1Payout, summary as v1Summary } from "./v1.js";
+import { V1, LBSC, BSC_MAINNET, V1_ABI, status as v1Status, payout as v1Payout, summary as v1Summary } from "./v1.js";
 import { discover, choose, legacyProvider, ensureChain } from "./wallet.js";
 import { waitSettled } from "./feel.js";
 import { esc, resultText, readRpc, mine, friendlyError, amountText, rowKey } from "./logic.js";
@@ -30,7 +30,8 @@ async function read(p, i) { // what the chain says about one snapshot position; 
     try {
       const m = new ethers.Contract(p.market, V1_ABI.market, ro), sh = new ethers.Contract(V1.shiva, V1_ABI.shiva, ro);
       const [shutdown, pos, owner, loan] = await Promise.all([m.isShutdown(), m.positions(key(p.id)), sh.positionOwners(p.market, p.id), sh.loanIds(p.market, p.id)]);
-      return { shutdown, fraction: Number(pos.fractionRemaining), owner, loan: Number(loan) };
+      const deposit = loan > 0n ? Number((await new ethers.Contract(LBSC, V1_ABI.lbsc, ro).loans(loan)).collateral / 10n ** 12n) / 1e6 : 0; // USDT deposited (18 decimals)
+      return { shutdown, fraction: Number(pos.fractionRemaining), owner, loan: Number(loan), deposit };
     } catch (e) { await sleep(400 * (t + 1)); }
   }
   return null;

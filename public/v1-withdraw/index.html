@@ -21,14 +21,14 @@
   table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
   th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
   a { color: var(--acc); }
-  #result { white-space: pre-wrap; margin-top: 12px; }
+  #result { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: 12px; }
   #result.ok { color: var(--acc); } #result.err { color: var(--bad); }
 </style>
 </head>
 <body>
 <main>
   <h1>Overlay V1: withdraw your collateral</h1>
-  <p class="muted">The V1 markets on BNB Chain are shut down. If you had a position, you can take back what is left of your collateral here: no profit, no loss. This page only reads until you press Withdraw and sign in your wallet. It has no admin functions and never asks for an approval. You pay a little BNB for gas.</p>
+  <p class="muted">The V1 markets on BNB Chain are shut down. If you had a position, withdraw your collateral here: you get back the collateral you put in (in USDT if you opened with USDT, in OVL if you opened with OVL). This page only reads until you press Withdraw and sign in your wallet. It has no admin functions and never asks for an approval. You pay a little BNB for gas.</p>
   <div class="card">
     <div id="who"><button id="connect">Connect wallet</button></div>
     <div id="list" class="muted" style="margin-top:12px"></div>
